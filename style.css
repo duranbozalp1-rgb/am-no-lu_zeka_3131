@@ -1,0 +1,185 @@
+/* Genel Ayarlar */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #121212; /* Koyu Arka Plan */
+}
+
+/* Sayfa Yüklenirken Görünürlüðü Kontrol Eden Sýnýf */
+.initial-hidden .chatbot-container {
+    opacity: 0;
+    transform: translateY(-50px);
+}
+
+/* Chatbot Ana Konteyneri */
+.chatbot-container {
+    width: 400px;
+    background: #1e1e1e; /* Koyu Kontenjan Arka Planý */
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+    border: 1px solid #333;
+    /* Uygulama Giriþ Animasyonu Geçiþleri */
+    opacity: 1; 
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+/* Baþlýk Alaný */
+.chat-header {
+    background: #CC0000; /* Agresif Kýrmýzý */
+    color: white;
+    padding: 15px 20px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+/* Sohbet Kutusu (Mesajlarýn Listesi) */
+.chat-box {
+    list-style: none;
+    padding: 20px;
+    overflow-y: auto;
+    height: 400px; 
+}
+
+.chat-box li {
+    margin-bottom: 15px;
+    display: flex;
+    max-width: 100%;
+}
+
+/* Gelen Mesajlar (Bot) */
+.chat.incoming {
+    justify-content: flex-start;
+}
+
+.chat.incoming .material-icons {
+    height: 32px;
+    width: 32px;
+    color: white;
+    background: #CC0000; 
+    text-align: center;
+    line-height: 32px;
+    border-radius: 4px;
+    margin-right: 10px;
+    flex-shrink: 0; 
+}
+
+.chat.incoming p {
+    background: #333333;
+    color: #f0f0f0;
+}
+
+/* Giden Mesajlar (Kullanýcý) */
+.chat.outgoing {
+    justify-content: flex-end;
+}
+
+.chat.outgoing p {
+    background: #4A4A4A; 
+    color: white;
+}
+
+.chat-box p {
+    padding: 10px 15px;
+    border-radius: 18px;
+    max-width: 75%;
+    word-wrap: break-word; 
+}
+
+/* Giriþ Alaný */
+.chat-input {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    border-top: 1px solid #333;
+    background: #2a2a2a;
+}
+
+#user-input {
+    flex-grow: 1;
+    padding: 12px;
+    border: 1px solid #555;
+    background: #1e1e1e;
+    color: white;
+    border-radius: 25px;
+    margin-right: 10px;
+    font-size: 1rem;
+}
+
+#user-input:focus {
+    border-color: #CC0000;
+    outline: none;
+}
+
+#send-btn {
+    background: #CC0000; 
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease-in-out;
+}
+
+#send-btn:hover {
+    background: #FF3333; 
+    transform: scale(1.05); 
+}
+#send-btn:active {
+    transform: scale(0.95);
+}
+
+/* Simge Stili */
+.material-icons {
+    font-size: 22px;
+}
+
+/* --- MESAJ ANÝMASYONLARI --- */
+
+@keyframes slideInFromLeft {
+    0% { opacity: 0; transform: translateX(-50px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInFromRight {
+    0% { opacity: 0; transform: translateX(50px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+.chat.incoming.slide-in {
+    animation: slideInFromLeft 0.3s ease-out forwards;
+}
+
+.chat.outgoing.slide-in {
+    animation: slideInFromRight 0.3s ease-out forwards;
+}
+
+/* Scrollbar özelleþtirmesi (Webkit - Chrome, Safari) */
+.chat-box::-webkit-scrollbar {
+    width: 8px;
+}
+
+.chat-box::-webkit-scrollbar-track {
+    background: #2a2a2a;
+}
+
+.chat-box::-webkit-scrollbar-thumb {
+    background: #CC0000;
+    border-radius: 10px;
+}
